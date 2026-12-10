@@ -2,3 +2,9 @@
 .venv/*
 coin_dataset/*
 results.txt
+results_improved.txt
+__pycache__/
+previews/
+.cache/
+multicue_evaluation.json
+*.stackdump

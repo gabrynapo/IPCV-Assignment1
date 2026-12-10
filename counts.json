@@ -1,0 +1,2786 @@
+{
+  "image_1.jpg": {
+    "total": 3,
+    "by_denomination": {
+      "1cent": 1,
+      "2cent": 1,
+      "5cent": 1,
+      "10cent": 0,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 0,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": true,
+      "by_denomination": [
+        "1cent",
+        "2cent",
+        "5cent",
+        "10cent",
+        "20cent",
+        "50cent",
+        "1euro",
+        "2euro"
+      ],
+      "unknown": true
+    }
+  },
+  "image_2.jpg": {
+    "total": 1,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 0,
+      "5cent": 0,
+      "10cent": 1,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 0,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": true,
+      "by_denomination": [
+        "1cent",
+        "2cent",
+        "5cent",
+        "10cent",
+        "20cent",
+        "50cent",
+        "1euro",
+        "2euro"
+      ],
+      "unknown": true
+    }
+  },
+  "image_3.jpg": {
+    "total": 6,
+    "by_denomination": {
+      "1cent": 2,
+      "2cent": 2,
+      "5cent": 2,
+      "10cent": 0,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 0,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": true,
+      "by_denomination": [
+        "1cent",
+        "2cent",
+        "5cent",
+        "10cent",
+        "20cent",
+        "50cent",
+        "1euro",
+        "2euro"
+      ],
+      "unknown": true
+    }
+  },
+  "image_4.jpg": {
+    "total": 1,
+    "by_denomination": {
+      "1cent": 1,
+      "2cent": 0,
+      "5cent": 0,
+      "10cent": 0,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 0,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": true,
+      "by_denomination": [
+        "1cent",
+        "2cent",
+        "5cent",
+        "10cent",
+        "20cent",
+        "50cent",
+        "1euro",
+        "2euro"
+      ],
+      "unknown": true
+    }
+  },
+  "image_5.jpg": {
+    "total": 1,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 0,
+      "5cent": 0,
+      "10cent": 1,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 0,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": true,
+      "by_denomination": [
+        "1cent",
+        "2cent",
+        "5cent",
+        "10cent",
+        "20cent",
+        "50cent",
+        "1euro",
+        "2euro"
+      ],
+      "unknown": true
+    }
+  },
+  "image_6.jpg": {
+    "total": 1,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 0,
+      "5cent": 0,
+      "10cent": 0,
+      "20cent": 1,
+      "50cent": 0,
+      "1euro": 0,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": true,
+      "by_denomination": [
+        "1cent",
+        "2cent",
+        "5cent",
+        "10cent",
+        "20cent",
+        "50cent",
+        "1euro",
+        "2euro"
+      ],
+      "unknown": true
+    }
+  },
+  "image_7.jpg": {
+    "total": 3,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 0,
+      "5cent": 1,
+      "10cent": 0,
+      "20cent": 0,
+      "50cent": 2,
+      "1euro": 0,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": true,
+      "by_denomination": [
+        "1cent",
+        "2cent",
+        "5cent",
+        "10cent",
+        "20cent",
+        "50cent",
+        "1euro",
+        "2euro"
+      ],
+      "unknown": true
+    }
+  },
+  "image_8.jpg": {
+    "total": 1,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 1,
+      "5cent": 0,
+      "10cent": 0,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 0,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": true,
+      "by_denomination": [
+        "1cent",
+        "2cent",
+        "5cent",
+        "10cent",
+        "20cent",
+        "50cent",
+        "1euro",
+        "2euro"
+      ],
+      "unknown": true
+    }
+  },
+  "image_9.jpg": {
+    "total": 1,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 1,
+      "5cent": 0,
+      "10cent": 0,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 0,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": true,
+      "by_denomination": [
+        "1cent",
+        "2cent",
+        "5cent",
+        "10cent",
+        "20cent",
+        "50cent",
+        "1euro",
+        "2euro"
+      ],
+      "unknown": true
+    }
+  },
+  "image_10.jpg": {
+    "total": 1,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 0,
+      "5cent": 0,
+      "10cent": 1,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 0,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": true,
+      "by_denomination": [
+        "10cent"
+      ],
+      "unknown": false
+    }
+  },
+  "image_11.jpg": {
+    "total": 2,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 0,
+      "5cent": 0,
+      "10cent": 0,
+      "20cent": 0,
+      "50cent": 1,
+      "1euro": 1,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": true,
+      "by_denomination": [
+        "50cent",
+        "1euro"
+      ],
+      "unknown": false
+    }
+  },
+  "image_12.jpg": {
+    "total": 2,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 0,
+      "5cent": 1,
+      "10cent": 0,
+      "20cent": 0,
+      "50cent": 1,
+      "1euro": 0,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_13.jpg": {
+    "total": 1,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 0,
+      "5cent": 0,
+      "10cent": 0,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 1,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_14.jpg": {
+    "total": 1,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 0,
+      "5cent": 0,
+      "10cent": 0,
+      "20cent": 1,
+      "50cent": 0,
+      "1euro": 0,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_15.jpg": {
+    "total": 1,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 0,
+      "5cent": 1,
+      "10cent": 0,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 0,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_16.jpg": {
+    "total": 2,
+    "by_denomination": {
+      "1cent": 1,
+      "2cent": 1,
+      "5cent": 0,
+      "10cent": 0,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 0,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_17.jpg": {
+    "total": 3,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 0,
+      "5cent": 1,
+      "10cent": 0,
+      "20cent": 1,
+      "50cent": 0,
+      "1euro": 1,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_18.jpg": {
+    "total": 3,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 1,
+      "5cent": 1,
+      "10cent": 0,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 1,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_19.jpg": {
+    "total": 1,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 0,
+      "5cent": 0,
+      "10cent": 0,
+      "20cent": 0,
+      "50cent": 1,
+      "1euro": 0,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_20.jpg": {
+    "total": 3,
+    "by_denomination": {
+      "1cent": 1,
+      "2cent": 1,
+      "5cent": 1,
+      "10cent": 0,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 0,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_21.jpg": {
+    "total": 1,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 1,
+      "5cent": 0,
+      "10cent": 0,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 0,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_22.jpg": {
+    "total": 1,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 0,
+      "5cent": 0,
+      "10cent": 0,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 0,
+      "2euro": 1
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_23.jpg": {
+    "total": 2,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 0,
+      "5cent": 1,
+      "10cent": 0,
+      "20cent": 1,
+      "50cent": 0,
+      "1euro": 0,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_24.jpg": {
+    "total": 3,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 0,
+      "5cent": 1,
+      "10cent": 1,
+      "20cent": 1,
+      "50cent": 0,
+      "1euro": 0,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_25.jpg": {
+    "total": 3,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 0,
+      "5cent": 1,
+      "10cent": 0,
+      "20cent": 1,
+      "50cent": 0,
+      "1euro": 0,
+      "2euro": 1
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_26.jpg": {
+    "total": 2,
+    "by_denomination": {
+      "1cent": 1,
+      "2cent": 1,
+      "5cent": 0,
+      "10cent": 0,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 0,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_27.jpg": {
+    "total": 5,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 0,
+      "5cent": 1,
+      "10cent": 1,
+      "20cent": 1,
+      "50cent": 0,
+      "1euro": 1,
+      "2euro": 1
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_28.jpg": {
+    "total": 2,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 1,
+      "5cent": 0,
+      "10cent": 0,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 1,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_29.jpg": {
+    "total": 1,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 0,
+      "5cent": 0,
+      "10cent": 0,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 1,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_30.jpg": {
+    "total": 3,
+    "by_denomination": {
+      "1cent": 1,
+      "2cent": 0,
+      "5cent": 2,
+      "10cent": 0,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 0,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_31.jpg": {
+    "total": 2,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 0,
+      "5cent": 0,
+      "10cent": 0,
+      "20cent": 0,
+      "50cent": 1,
+      "1euro": 1,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_32.jpg": {
+    "total": 3,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 0,
+      "5cent": 0,
+      "10cent": 1,
+      "20cent": 1,
+      "50cent": 0,
+      "1euro": 1,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_33.jpg": {
+    "total": 1,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 1,
+      "5cent": 0,
+      "10cent": 0,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 0,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_34.jpg": {
+    "total": 1,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 0,
+      "5cent": 0,
+      "10cent": 0,
+      "20cent": 1,
+      "50cent": 0,
+      "1euro": 0,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_35.jpg": {
+    "total": 1,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 0,
+      "5cent": 0,
+      "10cent": 0,
+      "20cent": 1,
+      "50cent": 0,
+      "1euro": 0,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_36.jpg": {
+    "total": 2,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 0,
+      "5cent": 0,
+      "10cent": 0,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 1,
+      "2euro": 1
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_37.jpg": {
+    "total": 3,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 0,
+      "5cent": 1,
+      "10cent": 1,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 1,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_38.jpg": {
+    "total": 7,
+    "by_denomination": {
+      "1cent": 1,
+      "2cent": 0,
+      "5cent": 2,
+      "10cent": 0,
+      "20cent": 3,
+      "50cent": 0,
+      "1euro": 1,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_39.jpg": {
+    "total": 2,
+    "by_denomination": {
+      "1cent": 1,
+      "2cent": 0,
+      "5cent": 0,
+      "10cent": 1,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 0,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_40.jpg": {
+    "total": 5,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 0,
+      "5cent": 1,
+      "10cent": 1,
+      "20cent": 1,
+      "50cent": 0,
+      "1euro": 1,
+      "2euro": 1
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_41.jpg": {
+    "total": 1,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 0,
+      "5cent": 0,
+      "10cent": 0,
+      "20cent": 0,
+      "50cent": 1,
+      "1euro": 0,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_42.jpg": {
+    "total": 1,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 0,
+      "5cent": 0,
+      "10cent": 0,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 0,
+      "2euro": 1
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_43.jpg": {
+    "total": 2,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 0,
+      "5cent": 0,
+      "10cent": 1,
+      "20cent": 1,
+      "50cent": 0,
+      "1euro": 0,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_44.jpg": {
+    "total": 2,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 0,
+      "5cent": 0,
+      "10cent": 0,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 1,
+      "2euro": 1
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_45.jpg": {
+    "total": 3,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 0,
+      "5cent": 1,
+      "10cent": 1,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 1,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_46.jpg": {
+    "total": 3,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 0,
+      "5cent": 0,
+      "10cent": 0,
+      "20cent": 1,
+      "50cent": 1,
+      "1euro": 1,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_47.jpg": {
+    "total": 3,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 0,
+      "5cent": 1,
+      "10cent": 0,
+      "20cent": 0,
+      "50cent": 1,
+      "1euro": 1,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_48.jpg": {
+    "total": 1,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 0,
+      "5cent": 1,
+      "10cent": 0,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 0,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_49.jpg": {
+    "total": 3,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 0,
+      "5cent": 0,
+      "10cent": 0,
+      "20cent": 1,
+      "50cent": 1,
+      "1euro": 1,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_50.jpg": {
+    "total": 2,
+    "by_denomination": {
+      "1cent": 1,
+      "2cent": 0,
+      "5cent": 1,
+      "10cent": 0,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 0,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_51.jpg": {
+    "total": 4,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 0,
+      "5cent": 0,
+      "10cent": 0,
+      "20cent": 4,
+      "50cent": 0,
+      "1euro": 0,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_52.jpg": {
+    "total": 6,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 0,
+      "5cent": 1,
+      "10cent": 1,
+      "20cent": 2,
+      "50cent": 2,
+      "1euro": 0,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_53.jpg": {
+    "total": 1,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 0,
+      "5cent": 0,
+      "10cent": 0,
+      "20cent": 0,
+      "50cent": 1,
+      "1euro": 0,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_54.jpg": {
+    "total": 2,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 0,
+      "5cent": 1,
+      "10cent": 0,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 1,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_55.jpg": {
+    "total": 2,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 0,
+      "5cent": 0,
+      "10cent": 0,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 1,
+      "2euro": 1
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_56.jpg": {
+    "total": 1,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 0,
+      "5cent": 0,
+      "10cent": 0,
+      "20cent": 1,
+      "50cent": 0,
+      "1euro": 0,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_57.jpg": {
+    "total": 3,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 0,
+      "5cent": 0,
+      "10cent": 1,
+      "20cent": 0,
+      "50cent": 1,
+      "1euro": 0,
+      "2euro": 1
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_58.jpg": {
+    "total": 3,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 0,
+      "5cent": 0,
+      "10cent": 0,
+      "20cent": 0,
+      "50cent": 1,
+      "1euro": 1,
+      "2euro": 1
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_59.jpg": {
+    "total": 2,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 0,
+      "5cent": 1,
+      "10cent": 0,
+      "20cent": 1,
+      "50cent": 0,
+      "1euro": 0,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_60.jpg": {
+    "total": 1,
+    "by_denomination": {
+      "1cent": 1,
+      "2cent": 0,
+      "5cent": 0,
+      "10cent": 0,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 0,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_61.jpg": {
+    "total": 1,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 0,
+      "5cent": 0,
+      "10cent": 0,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 0,
+      "2euro": 1
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_62.jpg": {
+    "total": 2,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 0,
+      "5cent": 1,
+      "10cent": 0,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 1,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_63.jpg": {
+    "total": 3,
+    "by_denomination": {
+      "1cent": 1,
+      "2cent": 2,
+      "5cent": 0,
+      "10cent": 0,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 0,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_64.jpg": {
+    "total": 1,
+    "by_denomination": {
+      "1cent": 1,
+      "2cent": 0,
+      "5cent": 0,
+      "10cent": 0,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 0,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_65.jpg": {
+    "total": 1,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 0,
+      "5cent": 0,
+      "10cent": 0,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 0,
+      "2euro": 0
+    },
+    "unknown": 1,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_66.jpg": {
+    "total": 3,
+    "by_denomination": {
+      "1cent": 1,
+      "2cent": 1,
+      "5cent": 1,
+      "10cent": 0,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 0,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_67.jpg": {
+    "total": 2,
+    "by_denomination": {
+      "1cent": 1,
+      "2cent": 0,
+      "5cent": 0,
+      "10cent": 0,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 1,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_68.jpg": {
+    "total": 1,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 0,
+      "5cent": 0,
+      "10cent": 0,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 1,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_69.jpg": {
+    "total": 1,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 0,
+      "5cent": 1,
+      "10cent": 0,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 0,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_70.jpg": {
+    "total": 1,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 1,
+      "5cent": 0,
+      "10cent": 0,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 0,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_71.jpg": {
+    "total": 1,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 0,
+      "5cent": 0,
+      "10cent": 0,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 1,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_72.jpg": {
+    "total": 3,
+    "by_denomination": {
+      "1cent": 1,
+      "2cent": 0,
+      "5cent": 1,
+      "10cent": 0,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 0,
+      "2euro": 1
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_73.jpg": {
+    "total": 3,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 1,
+      "5cent": 1,
+      "10cent": 0,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 1,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_74.jpg": {
+    "total": 2,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 1,
+      "5cent": 1,
+      "10cent": 0,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 0,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_75.jpg": {
+    "total": 2,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 0,
+      "5cent": 0,
+      "10cent": 0,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 1,
+      "2euro": 1
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_76.jpg": {
+    "total": 4,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 0,
+      "5cent": 0,
+      "10cent": 0,
+      "20cent": 2,
+      "50cent": 2,
+      "1euro": 0,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_77.jpg": {
+    "total": 3,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 0,
+      "5cent": 2,
+      "10cent": 0,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 1,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_78.jpg": {
+    "total": 3,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 0,
+      "5cent": 0,
+      "10cent": 0,
+      "20cent": 1,
+      "50cent": 0,
+      "1euro": 1,
+      "2euro": 1
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_79.jpg": {
+    "total": 5,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 0,
+      "5cent": 0,
+      "10cent": 1,
+      "20cent": 1,
+      "50cent": 1,
+      "1euro": 1,
+      "2euro": 1
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_80.jpg": {
+    "total": 2,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 1,
+      "5cent": 0,
+      "10cent": 1,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 0,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_81.jpg": {
+    "total": 1,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 0,
+      "5cent": 0,
+      "10cent": 0,
+      "20cent": 0,
+      "50cent": 1,
+      "1euro": 0,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_82.jpg": {
+    "total": 1,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 0,
+      "5cent": 1,
+      "10cent": 0,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 0,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_83.jpg": {
+    "total": 1,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 0,
+      "5cent": 0,
+      "10cent": 0,
+      "20cent": 1,
+      "50cent": 0,
+      "1euro": 0,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_84.jpg": {
+    "total": 4,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 1,
+      "5cent": 2,
+      "10cent": 0,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 0,
+      "2euro": 0
+    },
+    "unknown": 1,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_85.jpg": {
+    "total": 5,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 0,
+      "5cent": 1,
+      "10cent": 1,
+      "20cent": 1,
+      "50cent": 0,
+      "1euro": 1,
+      "2euro": 1
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_86.jpg": {
+    "total": 3,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 1,
+      "5cent": 0,
+      "10cent": 0,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 1,
+      "2euro": 0
+    },
+    "unknown": 1,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_87.jpg": {
+    "total": 1,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 0,
+      "5cent": 1,
+      "10cent": 0,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 0,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_88.jpg": {
+    "total": 6,
+    "by_denomination": {
+      "1cent": 2,
+      "2cent": 1,
+      "5cent": 2,
+      "10cent": 1,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 0,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_89.jpg": {
+    "total": 2,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 1,
+      "5cent": 0,
+      "10cent": 0,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 1,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_90.jpg": {
+    "total": 2,
+    "by_denomination": {
+      "1cent": 1,
+      "2cent": 1,
+      "5cent": 0,
+      "10cent": 0,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 0,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_91.jpg": {
+    "total": 1,
+    "by_denomination": {
+      "1cent": 1,
+      "2cent": 0,
+      "5cent": 0,
+      "10cent": 0,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 0,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_92.jpg": {
+    "total": 3,
+    "by_denomination": {
+      "1cent": 1,
+      "2cent": 0,
+      "5cent": 1,
+      "10cent": 0,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 1,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_93.jpg": {
+    "total": 1,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 0,
+      "5cent": 0,
+      "10cent": 1,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 0,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_94.jpg": {
+    "total": 3,
+    "by_denomination": {
+      "1cent": 1,
+      "2cent": 1,
+      "5cent": 1,
+      "10cent": 0,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 0,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_95.jpg": {
+    "total": 3,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 0,
+      "5cent": 0,
+      "10cent": 0,
+      "20cent": 0,
+      "50cent": 2,
+      "1euro": 0,
+      "2euro": 1
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_96.jpg": {
+    "total": 8,
+    "by_denomination": {
+      "1cent": 1,
+      "2cent": 1,
+      "5cent": 1,
+      "10cent": 1,
+      "20cent": 1,
+      "50cent": 1,
+      "1euro": 1,
+      "2euro": 1
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_97.jpg": {
+    "total": 4,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 0,
+      "5cent": 0,
+      "10cent": 0,
+      "20cent": 2,
+      "50cent": 0,
+      "1euro": 1,
+      "2euro": 1
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_98.jpg": {
+    "total": 4,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 1,
+      "5cent": 1,
+      "10cent": 1,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 0,
+      "2euro": 1
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_99.jpg": {
+    "total": 1,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 1,
+      "5cent": 0,
+      "10cent": 0,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 0,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_100.jpg": {
+    "total": 1,
+    "by_denomination": {
+      "1cent": 1,
+      "2cent": 0,
+      "5cent": 0,
+      "10cent": 0,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 0,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_101.jpg": {
+    "total": 3,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 0,
+      "5cent": 1,
+      "10cent": 0,
+      "20cent": 1,
+      "50cent": 0,
+      "1euro": 1,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_102.jpg": {
+    "total": 3,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 0,
+      "5cent": 1,
+      "10cent": 0,
+      "20cent": 1,
+      "50cent": 0,
+      "1euro": 0,
+      "2euro": 0
+    },
+    "unknown": 1,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_103.jpg": {
+    "total": 3,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 0,
+      "5cent": 1,
+      "10cent": 1,
+      "20cent": 1,
+      "50cent": 0,
+      "1euro": 0,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_104.jpg": {
+    "total": 1,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 0,
+      "5cent": 0,
+      "10cent": 0,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 0,
+      "2euro": 1
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_105.jpg": {
+    "total": 1,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 0,
+      "5cent": 0,
+      "10cent": 0,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 0,
+      "2euro": 0
+    },
+    "unknown": 1,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_106.jpg": {
+    "total": 3,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 0,
+      "5cent": 1,
+      "10cent": 0,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 1,
+      "2euro": 1
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_107.jpg": {
+    "total": 1,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 1,
+      "5cent": 0,
+      "10cent": 0,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 0,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_108.jpg": {
+    "total": 1,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 0,
+      "5cent": 0,
+      "10cent": 0,
+      "20cent": 0,
+      "50cent": 1,
+      "1euro": 0,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_109.jpg": {
+    "total": 2,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 1,
+      "5cent": 0,
+      "10cent": 0,
+      "20cent": 1,
+      "50cent": 0,
+      "1euro": 0,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_110.jpg": {
+    "total": 2,
+    "by_denomination": {
+      "1cent": 1,
+      "2cent": 1,
+      "5cent": 0,
+      "10cent": 0,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 0,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_111.jpg": {
+    "total": 3,
+    "by_denomination": {
+      "1cent": 1,
+      "2cent": 1,
+      "5cent": 1,
+      "10cent": 0,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 0,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_112.jpg": {
+    "total": 3,
+    "by_denomination": {
+      "1cent": 1,
+      "2cent": 0,
+      "5cent": 1,
+      "10cent": 1,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 0,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_113.jpg": {
+    "total": 1,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 0,
+      "5cent": 0,
+      "10cent": 0,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 0,
+      "2euro": 1
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_114.jpg": {
+    "total": 1,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 0,
+      "5cent": 0,
+      "10cent": 1,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 0,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_115.jpg": {
+    "total": 4,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 0,
+      "5cent": 0,
+      "10cent": 0,
+      "20cent": 1,
+      "50cent": 1,
+      "1euro": 1,
+      "2euro": 1
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_116.jpg": {
+    "total": 1,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 0,
+      "5cent": 0,
+      "10cent": 0,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 1,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_117.jpg": {
+    "total": 1,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 1,
+      "5cent": 0,
+      "10cent": 0,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 0,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_118.jpg": {
+    "total": 8,
+    "by_denomination": {
+      "1cent": 1,
+      "2cent": 1,
+      "5cent": 1,
+      "10cent": 1,
+      "20cent": 1,
+      "50cent": 1,
+      "1euro": 1,
+      "2euro": 1
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_119.jpg": {
+    "total": 1,
+    "by_denomination": {
+      "1cent": 1,
+      "2cent": 0,
+      "5cent": 0,
+      "10cent": 0,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 0,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_120.jpg": {
+    "total": 2,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 0,
+      "5cent": 1,
+      "10cent": 0,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 1,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_121.jpg": {
+    "total": 4,
+    "by_denomination": {
+      "1cent": 1,
+      "2cent": 1,
+      "5cent": 1,
+      "10cent": 0,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 0,
+      "2euro": 1
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_122.jpg": {
+    "total": 3,
+    "by_denomination": {
+      "1cent": 1,
+      "2cent": 1,
+      "5cent": 1,
+      "10cent": 0,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 0,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_123.jpg": {
+    "total": 1,
+    "by_denomination": {
+      "1cent": 1,
+      "2cent": 0,
+      "5cent": 0,
+      "10cent": 0,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 0,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_124.jpg": {
+    "total": 3,
+    "by_denomination": {
+      "1cent": 1,
+      "2cent": 1,
+      "5cent": 0,
+      "10cent": 1,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 0,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_125.jpg": {
+    "total": 2,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 0,
+      "5cent": 0,
+      "10cent": 0,
+      "20cent": 1,
+      "50cent": 0,
+      "1euro": 1,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_126.jpg": {
+    "total": 3,
+    "by_denomination": {
+      "1cent": 1,
+      "2cent": 1,
+      "5cent": 0,
+      "10cent": 1,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 0,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_127.jpg": {
+    "total": 2,
+    "by_denomination": {
+      "1cent": 1,
+      "2cent": 0,
+      "5cent": 0,
+      "10cent": 0,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 0,
+      "2euro": 0
+    },
+    "unknown": 1,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_128.jpg": {
+    "total": 3,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 0,
+      "5cent": 1,
+      "10cent": 0,
+      "20cent": 1,
+      "50cent": 0,
+      "1euro": 1,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_129.jpg": {
+    "total": 1,
+    "by_denomination": {
+      "1cent": 1,
+      "2cent": 0,
+      "5cent": 0,
+      "10cent": 0,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 0,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_130.jpg": {
+    "total": 2,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 0,
+      "5cent": 0,
+      "10cent": 0,
+      "20cent": 1,
+      "50cent": 0,
+      "1euro": 1,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_131.jpg": {
+    "total": 1,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 0,
+      "5cent": 0,
+      "10cent": 1,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 0,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_132.jpg": {
+    "total": 4,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 0,
+      "5cent": 0,
+      "10cent": 0,
+      "20cent": 3,
+      "50cent": 1,
+      "1euro": 0,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_133.jpg": {
+    "total": 3,
+    "by_denomination": {
+      "1cent": 1,
+      "2cent": 1,
+      "5cent": 0,
+      "10cent": 0,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 1,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_134.jpg": {
+    "total": 2,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 0,
+      "5cent": 0,
+      "10cent": 0,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 1,
+      "2euro": 1
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_135.jpg": {
+    "total": 1,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 0,
+      "5cent": 0,
+      "10cent": 1,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 0,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_136.jpg": {
+    "total": 2,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 0,
+      "5cent": 0,
+      "10cent": 1,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 0,
+      "2euro": 1
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_137.jpg": {
+    "total": 3,
+    "by_denomination": {
+      "1cent": 1,
+      "2cent": 1,
+      "5cent": 0,
+      "10cent": 1,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 0,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_138.jpg": {
+    "total": 3,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 0,
+      "5cent": 0,
+      "10cent": 0,
+      "20cent": 3,
+      "50cent": 0,
+      "1euro": 0,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_139.jpg": {
+    "total": 2,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 1,
+      "5cent": 1,
+      "10cent": 0,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 0,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_140.jpg": {
+    "total": 2,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 1,
+      "5cent": 0,
+      "10cent": 1,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 0,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_141.jpg": {
+    "total": 1,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 0,
+      "5cent": 0,
+      "10cent": 0,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 1,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  },
+  "image_142.jpg": {
+    "total": 2,
+    "by_denomination": {
+      "1cent": 0,
+      "2cent": 1,
+      "5cent": 0,
+      "10cent": 0,
+      "20cent": 0,
+      "50cent": 0,
+      "1euro": 1,
+      "2euro": 0
+    },
+    "unknown": 0,
+    "verified": {
+      "total": false,
+      "by_denomination": [],
+      "unknown": false
+    }
+  }
+}
