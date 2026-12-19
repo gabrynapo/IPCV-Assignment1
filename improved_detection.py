@@ -46,7 +46,7 @@ def detect_coins(bgr, references, stages=None):
     dict, the intermediate candidates and the foreground mask are stored in it
     for visual inspection; the result does not depend on it.
     """
-    # References and targets share the same resolution (960x720), so the
+    # References and targets share the same resolution (720x960, H=960 W=720), so the
     # reference radii (58-98 px) bound the coin radii in the targets. The
     # margins (0.6x, 1.4x) absorb a different camera distance.
     radii = [ref['radius'] for ref in references]
@@ -151,7 +151,8 @@ def detect_coins(bgr, references, stages=None):
     # 4) Rim check: keep a candidate only if at least 75% of its outline shows
     # a colour step of 5 or more (OpenCV 8-bit Lab units). The value sits in
     # the gap observed on the target photos: the circles that are kept score
-    # 8 or more (median ~50), while the few rejected candidates score below 5.
+    # above 5 (min ~5.1, median ~50), while the few rejected candidates score
+    # below 5 (max ~4.7).
     circles = [tuple(int(round(value)) for value in circle) for circle in circles]
     edge_lab = cv2.cvtColor(cv2.GaussianBlur(bgr, (7, 7), 1.5),
                            cv2.COLOR_BGR2LAB).astype(np.float32)

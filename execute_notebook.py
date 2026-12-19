@@ -10,7 +10,7 @@ import traceback
 
 
 os.environ.setdefault("MPLBACKEND", "Agg")
-path = Path("coin_assignment_final.ipynb")
+path = Path("assignment_module_one.ipynb")
 notebook = json.loads(path.read_text(encoding="utf-8"))
 # Validate all cells before a potentially lengthy image-processing run.
 for cell_number, cell in enumerate(notebook['cells'], 1):

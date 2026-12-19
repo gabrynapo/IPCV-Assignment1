@@ -1,203 +1,119 @@
 # Rilevamento e classificazione di monete euro
 
-La soluzione corrente combina **colore, diametro relativo e incisione** con tecniche
-classiche di Computer Vision. Il punto di ingresso autonomo è
-[coin_assignment_final.ipynb](coin_assignment_final.ipynb), generato da
-`build_final_notebook.py` a partire dai moduli `improved_detection.py` e
-`multicue_classifier.py`.
+Soluzione per l'**Assignment Module #1** del corso di *Image Processing and Computer Vision* (Università di Bologna).
+
+La pipeline combina **colore, diametro relativo e incisione** con sole tecniche classiche di Computer Vision. Il deliverable autonomo è [assignment_module_one.ipynb](assignment_module_one.ipynb), mantenuto allineato ai moduli Python [improved_detection.py](improved_detection.py) e [multicue_classifier.py](multicue_classifier.py).
 
 ## Flusso dei dati
 
 ```text
-8 reference --> template delle incisioni + calibrazione su 32 varianti
+8 reference --> template delle incisioni + calibrazione su 32 varianti (40 campioni)
                                       |
-target --> Hough/Lab --> cerchi --> raffinamento sub-pixel
-   |                                  |
-   +--> correzione R/B --> NLM ------> colore e confronto con sfondo
-   |                                  |
-   +--> correzione R/B --> crop -----> shape matching
-                                      |
-                         famiglia + diametro di scena + design
-                                      |
-                            denominazioni e importi
-                                      |
-                            valutazione con counts.json
+target --> Hough/Lab + _edge_strength --> cerchi --> raffinamento sub-pixel
+   |                                                   |
+   +--> correzione R/B --> NLM ------> seam_chroma (Lab locale) + step + hue
+   |                                                   |
+   +--> correzione R/B --> crop -----> shape-based matching (incisione)
+                                                       |
+                                      famiglia + scala di scena (diametro + incisione)
+                                                       |
+                                            denominazioni e importi
+                                                       |
+                                           valutazione con counts.json
 ```
 
-La calibrazione è eseguita prima delle predizioni e non legge `counts.json`.
-Le annotazioni vengono aperte solo dopo aver processato l'intero target set.
+La calibrazione numerica delle soglie usa esclusivamente le 8 immagini di `reference_set` e le loro 32 perturbazioni sintetiche, senza leggere `counts.json`. Le annotazioni manuali vengono aperte solo nella Sezione 7, al termine delle predizioni.
 
 ## 1. Rilevamento
 
-[improved_detection.py](improved_detection.py) mantiene il detector della baseline
-salvata nel precedente notebook:
+[improved_detection.py](improved_detection.py) combina più stadi dal più selettivo al più permissivo:
 
-- Hough Gradient ALT dopo filtro gaussiano;
-- segmentazione Lab rispetto allo sfondo stimato dai bordi dell'immagine;
-- opening/closing e filtri su area, raggio e riempimento dei contorni;
-- una Hough dopo filtro mediano e una Hough permissiva di recupero;
-- fusione dei centri duplicati e verifica del contrasto Lab interno/esterno
-  al bordo in 72 settori.
+- **Hough Gradient ALT** sull'immagine filtrata con filtro gaussiano (`param2=0.85`);
+- **segmentazione Lab** rispetto al colore dello sfondo stimato lungo il bordo dell'immagine, con opening/closing morfologici e filtri su area, raggio e fill ratio;
+- **Hough dopo filtro mediano**, per preservare bordi scuri attenuati dal blur gaussiano;
+- **controllo del bordo (`_edge_strength`)**: verifica in 72 settori angolari il contrasto Lab tra fascia interna ed esterna del cerchio (almeno il 75% del contorno deve superare la soglia), filtrando falsi cerchi su texture e ombre;
+- **Hough permissiva di recupero**, accettata solo se supera lo stesso controllo del bordo;
+- **soppressione dei duplicati** (`_is_new`) in base alla distanza tra i centri.
 
-Il detector opera sull'immagine memorizzata, come nella baseline. Le nuove
-correzioni fotometriche alimentano i rami successivi. I raggi delle reference
-contribuiscono a determinare l'intervallo delle dimensioni cercate.
+Il detector opera sulle immagini come memorizzate su disco (prima dello swap R/B), poiché sfrutta il contrasto con lo sfondo e non la tinta; i limiti sui raggi derivano dai raggi misurati sulle reference (`58–98 px` su immagini `960×720` H×W).
 
-## 2. Correzione dei canali e rumore
+## 2. Correzione dei canali e denoising
 
-Il target di questo assignment presenta rosso e blu scambiati. La pipeline
-inverte questi due canali **solo nel target**; le reference sono già corrette.
-Questa è un'assunzione specifica del dataset, non una correzione universale.
-Usare `SWAP_TARGET_RB = False` nel notebook per immagini con canali corretti.
+Nel dataset fornito, le immagini del target hanno i canali rosso e blu scambiati rispetto alle reference (già corrette). La pipeline scambia R e B **solo sul target** (`SWAP_TARGET_RB = True`, reversibile e disattivabile per dataset con canali standard).
 
-Per misurare colore e bordo si applica Non-Local Means. La forza del filtro
-deriva da una stima del rumore della singola immagine, limitata all'intervallo
-3–25. La stima può risentire di texture fini: non è una misura perfetta del rumore.
+La stima del rumore secondo Immerkær mostra `σ ≈ 0,48` sulle 8 reference (`0,32–0,57`) e `σ ≈ 16,88` sulle 142 immagini target (`16,73–18,71`). La Sezione 4.2 del notebook include una cella diagnostica che verifica numericamente e visivamente sia lo scambio R/B (`R - B` medio sul rame: `+56,5` su reference `5cent`, `-51,9 -> +51,9` su `image_1.jpg`) sia l'effetto del filtro Non-Local Means (`σ` da `~17` a `0,74`).
 
-Per l'incisione si usa il crop originale con i canali corretti: un denoising
-forte può cancellare proprio i dettagli necessari al matching.
+- Il **ramo colore** usa Non-Local Means con forza adattata al rumore stimato (limitata in `[3, 25]`).
+- Il **ramo incisione** usa i crop con canali corretti ma non denoisati, per non sfocare i tratti sottili dei rilievi.
 
-Le immagini filtrate sono memorizzate in `.cache/coin_nlm/`. La chiave comprende
-contenuto dell'immagine, dimensioni, versione del preprocessing e versione
-OpenCV; cambiando questi dati la cache viene invalidata.
+Le immagini filtrate sono salvate in `.cache/coin_nlm/` con chiave legata a contenuto, dimensioni, versione del preprocessing e versione di OpenCV.
 
 ## 3. Raffinamento geometrico
 
-Si misura il gradiente lungo 180 direzioni radiali, cercando il bordo in una
-fascia del ±15% rispetto al raggio iniziale, con campioni ogni 0,25 pixel.
-L'interpolazione parabolica del picco consente una posizione sub-pixel.
+I cerchi iniziali del detector sono approssimati al pixel (errore sul raggio fino a ~15%), mentre tagli vicini della stessa famiglia differiscono solo del 9–15% in diametro. Per questo ogni cerchio viene raffinato:
 
-Un fit ai minimi quadrati stima centro e raggio, escludendo iterativamente
-il 20% dei residui maggiori. Gli aggiornamenti troppo lontani dalla circonferenza
-iniziale vengono rifiutati.
+- misura del gradiente su 180 raggi radiali in una fascia ±15% del raggio iniziale (passo `0,25 px`) con interpolazione parabolica sub-pixel;
+- stima robusta del centro via minimi quadrati iterativi (escludendo il 20% dei residui maggiori);
+- stima del **raggio esterno**: su ogni direzione si seleziona il bordo più esterno oltre metà del massimo gradiente radiale (evitando lo spigolo interno del bordino rialzato delle monete euro) e si prende la mediana sui 180 raggi.
 
-Il raggio finale non usa il gradiente più forte: le monete euro hanno un bordino
-rialzato, e il suo spigolo interno spesso domina. Per ogni raggio si prende il
-bordo più esterno che supera metà del massimo del raggio stesso; il raggio della
-moneta è la mediana su 180 direzioni, robusta a dentellature, ombre e monete a
-contatto. La geometria resta in virgola mobile durante
-classificazione e misura; viene arrotondata soltanto per il report grafico.
+## 4. Colore, bimetalliche e filtraggio moneta/non-moneta
 
-## 4. Colore e controllo moneta/non-moneta
+Le feature cromatiche sono misurate in due modi complementari:
 
-Dai pixel esterni alle monete si stima il colore dello sfondo per normalizzare
-i canali. Si confrontano poi nucleo e corona:
-
-- la differenza di calore cromatico identifica le monete bimetalliche;
-- il suo segno distingue il nucleo dorato dei 2 euro dal nucleo argenteo di 1 euro;
-- l'angolo dei canali Lab `atan2(b*, a*)` misura quanto la moneta tende al rame o all'oro.
-
-Le soglie cromatiche sono scelte massimizzando l'accuracy bilanciata sulle
-reference e sulle loro varianti. La famiglia restringe il matching ai tagli
-compatibili: rame {1, 2, 5 cent}, oro {10, 20, 50 cent} oppure una bimetallica.
-
-La tinta da sola non basta: sfondi colorati falsano il bilanciamento del bianco,
-e monete ossidate o sottoesposte hanno poco colore misurabile. La famiglia
-rame/oro somma quindi due evidenze indipendenti:
-
-- colore: `(angolo Lab - soglia) / metà distanza fra le tinte medie delle famiglie`;
-- incisione: `(miglior template oro - miglior template rame) / margine shape`.
-
-L'incisione è un buon indizio di famiglia perché 1, 2 e 5 cent condividono
-il rovescio, così come 10, 20 e 50 cent. Entrambe le unità derivano dalle
-reference; la scelta di combinare i due indizi è stata invece fatta confrontando
-i risultati sul target annotato.
-
-Un candidato viene scartato se **sia nucleo sia corona sono troppo simili allo
-sfondo libero** in luminosità e cromaticità. La soglia è un quarto del quinto
-percentile dei contrasti delle reference perturbate. Questa regola è conservativa
-e non equivale a un classificatore binario validato su negativi indipendenti.
+- **Separazione bimetalliche (`seam_chroma`)**: mediana su 72 settori radiali della distanza cromatica CIELAB `(a*, b*)` tra banda interna (`0,45–0,63 r`) e anello esterno (`0,76–0,88 r`) attraverso la giunzione nucleo/corona (`~0,70 r` per 1 €, `~0,73 r` per 2 €), calcolata sull'immagine denoisata **senza** bilanciamento del bianco. Il confronto locale settore per settore resiste a riflessi direzionali e sfondi colorati; la soglia calibrata sulle sole reference è `6,52`.
+- **Distinzione 1 € vs 2 € (`step`)**: differenza non clippata (`float32`) tra calore cromatico del nucleo e della corona dopo bilanciamento di von Kries rispetto allo sfondo libero (`step > 0` → `2euro`, `step <= 0` → `1euro`).
+- **Famiglia rame vs oro (`hue` circolare + incisione)**: l'angolo di tinta nel piano Lab bilanciato `(a*, b*)` è convertito in evidenza continua sul semipiano caldo:
+  `sin(Δθ) · max(0, cos(Δθ)) / (sin(gap) · cos(gap))`
+  (che evita il wrap-around di `arctan2` a `±π` e si annulla per dominanti fredde/desature) e sommato all'evidenza di incisione `(miglior template oro − miglior template rame) / shape_margin`, entrambi in unità calibrate sulle reference.
+- **Filtraggio moneta/non-moneta**: affidato esclusivamente al controllo del bordo `_edge_strength` del detector. Un filtro secondario basato sulla distanza cromatica dallo sfondo (`surface_threshold`) è stato testato in fase di sviluppo e scartato perché eliminava 0 falsi positivi scartando una moneta reale da 10 cent in `image_43.jpg`.
 
 ## 5. Incisione: shape-based matching
 
-Ogni crop viene campionato con centro e raggio sub-pixel in una griglia 192×192,
-con raggio nominale della moneta pari a 80 pixel. Una maschera interna esclude
-il bordo e lo sfondo dai control point.
+Ogni moneta viene normalizzata in un crop `192×192` con raggio nominale `80 px` e maschera interna che esclude bordo e sfondo. Per ciascuna delle 8 reference (tutte sul lato comune / rovescio) si estraggono fino a 256 control point con Canny adattivo e direzioni Sobel, pre-ruotati ogni 3° (120 orientamenti) e valutati su 9 traslazioni (±3 px) massimizzando la media di `|cos Δφ|` tra le direzioni dei gradienti (invariante a inversioni luce/ombra, luminosità e contrasto).
 
-Per ogni reference si estraggono fino a 256 punti di bordo con Canny adattivo.
-Si memorizzano posizione e direzione Sobel, provando:
+## 6. Scala di scena e fusione dei segnali
 
-- 120 rotazioni, una ogni 3°;
-- nove traslazioni nel vicinato di ±3 pixel;
-- il valore assoluto del coseno fra le direzioni dei gradienti.
+Tutte le monete di una foto giacciono sullo stesso piano rispetto alla camera, quindi un unico fattore `pixel/mm` deve spiegare i diametri fisici ufficiali dell'euro. Per ogni scala candidata ciascuna moneta seleziona il taglio della propria famiglia che minimizza:
 
-Il valore assoluto rende il confronto resistente all'inversione luce/ombra dei
-rilievi. I punti target con gradiente debole non contribuiscono al punteggio.
-Il massimo sulle pose produce un punteggio per ciascuna denominazione.
+- **costo diametro**: `(errore logaritmico / unità logaritmica fra diametri adiacenti)²`;
+- **costo incisione**: `(miglior punteggio nella famiglia − punteggio del taglio) / shape_margin`.
 
-## 6. Diametro e fusione dei segnali
-
-Si cerca un unico fattore pixel/mm per tutte le monete della fotografia,
-usando i diametri fisici dell'euro. Le associazioni tra raggio misurato e
-denominazioni ammesse propongono scale candidate. Si sceglie la scala con
-somma minima degli errori logaritmici quadratici dei diametri.
-
-Per ogni scala candidata ogni moneta sceglie il taglio della sua famiglia che
-minimizza la somma di due costi:
-
-- diametro: `(errore logaritmico / metà distanza logaritmica media fra tagli vicini)²`;
-- incisione: `(miglior template della famiglia - template del taglio) / margine shape`.
-
-Si sceglie la scala con costo totale minimo. Il fit comune è importante perché
-con sole monete di rame le assegnazioni 1/2/5 e 2/5/... hanno rapporti di
-diametro quasi uguali: l'incisione di tutte le monete della scena vota contro
-la scala sbagliata. Il margine deriva dal 95° percentile delle differenze tra
-template errati nelle varianti reference; l'unità del diametro deriva solo dai
-diametri ufficiali.
-
-Con una sola moneta ogni scala spiega il diametro perfettamente, quindi decide
-l'incisione all'interno della famiglia.
+Vince la scala a costo totale minimo. Su coppie ambigue per solo rapporto di diametri (es. `{1, 2}` vs `{2, 5}` cent, rapporti `1,15` vs `1,13`) l'incisione disambigua la scala; con una sola moneta la scala è esatta per qualunque taglio e decide l'incisione.
 
 ## Calibrazione e protocollo
 
-Per ogni reference si usano l'immagine pulita e quattro varianti sintetiche
-con rumore, variazioni cromatiche, luminosità, rotazione e traslazione:
-**8 originali + 32 varianti = 40 campioni**.
+Tutte le soglie numeriche del classificatore (`bimetal_threshold = 6,524`, `gold_hue_threshold_rad = 0,983`, `hue_half_gap_rad = 0,191`, `shape_margin = 0,101`) derivano solo dalle **8 reference originali + 32 varianti sintetiche = 40 campioni**, con hash SHA-256 registrati nel manifest `multicue_evaluation.json`.
 
-Il manifest registra gli hash SHA-256 dei pixel reference, le soglie ottenute,
-la correzione dei canali e l'accuracy del design sui campioni di calibrazione.
-Quest'ultima non misura la capacità di generalizzare a monete diverse.
-
-Le soglie numeriche del classificatore non sono selezionate sulle annotazioni
-target. Le scelte di progetto (parametri del detector, raggio sul bordo esterno,
-scala di scena, incisione nella decisione rame/oro, intervallo della Hough di
-recupero) sono state invece fatte confrontando alternative sul target annotato.
-I risultati descrivono quindi il dataset su cui il metodo è stato sviluppato:
-sono ottimistici e non costituiscono un test indipendente.
+Le scelte progettuali (parametri del detector, raggio esterno, `seam_chroma` locale, scala di scena, combinazione colore+incisione, rimozione di `surface_threshold`) sono state guidate in fase di sviluppo confrontando alternative sul target annotato in `counts.json`: le metriche riportate descrivono quindi il dataset di sviluppo e non costituiscono un test indipendente.
 
 ## Metriche e risultati
 
-La sezione 7 del notebook riporta metriche, ablazioni, matrice di confusione
-e analisi degli errori.
+La Sezione 7 del notebook riporta metriche, ablazioni, matrice di confusione e analisi degli errori sulle annotazioni manuali (`counts.json`, 142 foto per il conteggio, 136 foto senza monete `unknown` per le denominazioni).
 
-| Metrica | Pipeline corrente |
+### Riepilogo finale
+
+| Metrica | Risultato |
 |---|---:|
-| Accuracy conteggio | 97,89% (139/142) |
-| Accuracy profili denominazioni | 52,21% (71/136) |
-| Micro-F1 denominazioni | 70,91% |
-| Valore sulle 136 immagini annotate | 106,33 € predetti, 133,60 € annotati |
+| Accuracy conteggio (`142` foto) | **98,59% (`140/142`)** |
+| MAE conteggio | **0,014** |
+| Accuracy profili denominazioni (`136` foto) | **57,35% (`78/136`)** |
+| Micro-F1 denominazioni (`136` foto) | **75,56%** (`238` match) |
+| Valore su 136 foto annotate | **128,66 €** predetti vs **133,60 €** annotati (**−3,7%**) |
+| Importo totale su 142 foto (`Total Amount`) | **130,290 €** |
 
-Quasi tutta la differenza di valore viene dalle monete da 1 € e 2 € che non
-superano il test bimetallico e finiscono tra i centesimi. Il problema
-moneta/non-moneta rimane aperto.
+### Ablazioni (stessi 330 cerchi rilevati)
 
-Definizioni:
+| Indizi | Conteggio esatto | Profilo esatto | Micro-F1 |
+|---|---:|---:|---:|
+| Solo incisione | `140/142 (99%)` | `47/136 (35%)` | `56,2%` |
+| Colore + incisione | `140/142 (99%)` | `60/136 (44%)` | `67,0%` |
+| Colore + diametro | `140/142 (99%)` | `75/136 (55%)` | `73,3%` |
+| **Pipeline completa** | **`140/142 (99%)`** | **`78/136 (57%)`** | **`75,6%`** |
 
-- **Count accuracy**: immagini con numero di monete esatto / immagini valutate.
-- **Count MAE**: errore assoluto medio del conteggio.
-- **Denomination accuracy**: immagini con l'intero profilo delle otto
-  denominazioni corretto / immagini con denominazioni note.
-- **Micro-F1**: `2 × matched / (predicted + actual)`, dove per ciascuna immagine
-  e denominazione `matched` è il minimo tra conteggio predetto e reale.
-
-Le sei immagini con monete `unknown` sono escluse dalle metriche di denominazione.
-Si valutano 142 immagini per il conteggio e 136 per i profili.
-Le annotazioni non hanno coordinate: il micro-F1 misura corrispondenze tra
-conteggi, non l'identità della singola moneta localizzata.
-
-Il report delle ablazioni confronta design da solo, colore+design,
-colore+diametro e fusione completa sugli stessi crop accettati. Non modifica
-alcuna soglia calibrata, ma durante lo sviluppo ha guidato la scelta degli indizi.
+### Principali osservazioni dagli errori
+- **Conteggio**: solo 2 foto con errore sul totale (`image_57`, `image_79`, cerchio su sfondo texturizzato), più 1 compensazione in `image_55` (1 € parzialmente occlusa persa + 1 falso cerchio sullo sfondo).
+- **Bimetalliche**: `43` predette contro `48` annotate per `1euro` (`−5,00 €`) e `28` contro `28` per `2euro` (`+0,00 €`).
+- **Confusione intra-famiglia**: gli errori più frequenti riguardano tagli adiacenti (`5cent -> 2cent` 10, `1cent -> 2cent` 8, `50cent -> 20cent` 5), dovuti a differenze di diametro ridotte (9–15%), prospettiva/inclinazione, scene con poche monete e facce nazionali (dritto) assenti dal `reference_set`.
 
 ## Dati e dipendenze
 
@@ -206,55 +122,41 @@ coin_dataset/
   reference_set/  # 1cent.jpg, 2cent.jpg, 5cent.jpg, 10cent.jpg,
                   # 20cent.jpg, 50cent.jpg, 1euro.jpg, 2euro.jpg
   target_set/     # image_1.jpg ... image_142.jpg
-counts.json      # necessario solo per la valutazione
+counts.json       # annotazioni manuali usate solo nella sezione 7
 ```
 
-Dipendenze: Python, OpenCV, NumPy e Matplotlib. Il nuovo codice non richiede SciPy,
-PyTorch o scikit-learn. Per l'apertura interattiva del notebook serve Jupyter.
+Dipendenze: Python 3, OpenCV (`cv2`), NumPy e Matplotlib (nessun modello di deep learning, né SciPy/PyTorch/scikit-learn).
 
-## Esecuzione
+## Esecuzione e verifica
 
-Dalla cartella del progetto, con l'ambiente locale già disponibile:
+Dalla cartella del progetto, con l'ambiente virtuale `.venv`:
 
 ```powershell
-# Ricostruzione del notebook dai moduli: sostituisce il file e azzera gli output
-.\.venv\Scripts\python.exe build_final_notebook.py
+# Esecuzione headless del notebook (aggiorna output, figure, results_improved.txt e multicue_evaluation.json)
 .\.venv\Scripts\python.exe execute_notebook.py
 
-# Test di regressione e parità tra notebook e script
+# Test di regressione e parità tra assignment_module_one.ipynb e i moduli Python
 .\.venv\Scripts\python.exe -m unittest discover -s test -v
 ```
 
-Il notebook produce `results_improved.txt` e `multicue_evaluation.json`,
-che contiene metriche, ablazioni, calibrazione e decisioni dei crop.
-Per visualizzare altre immagini modificare `IMAGES_TO_SHOW`.
+> **Nota:** `build_final_notebook.py` è uno script legacy della generazione iniziale e non va eseguito sul deliverable finale (`assignment_module_one.ipynb`), poiché sovrascriverebbe le revisioni successive.
 
 ## File principali
 
 | File | Ruolo |
 |---|---|
-| `coin_assignment_final.ipynb` | Soluzione autonoma con output e visualizzazioni |
-| `multicue_classifier.py` | Classificazione e calibrazione sulle reference |
-| `improved_detection.py` | Detector delle monete |
-| `build_final_notebook.py` | Incorpora i moduli nel notebook |
-| `execute_notebook.py` | Esegue il notebook e salva output e figure |
-| `test/test_reference_classifier.py` | Controlli geometrici, fotometrici, metriche e parità notebook/moduli |
-| `counts.json` | Annotazioni manuali per la valutazione |
+| `assignment_module_one.ipynb` | Deliverable autonomo completo di spiegazioni, output e visualizzazioni |
+| `multicue_classifier.py` | Modulo di classificazione e calibrazione sulle reference (in parità con il notebook) |
+| `improved_detection.py` | Modulo detector delle monete (in parità con il notebook) |
+| `execute_notebook.py` | Esegue tutte le celle del notebook e salva output e figure |
+| `test/test_reference_classifier.py` | 11 test di regressione geometrici, fotometrici, metriche e parità notebook/moduli |
+| `results_improved.txt` | Report testuale degli importi nel formato richiesto dalla traccia |
+| `multicue_evaluation.json` | Manifest con hash SHA-256, soglie calibrate, metriche, ablazioni e diagnostica per moneta |
+| `counts.json` | Annotazioni manuali per valutazione e analisi errori |
 | `track_assignment_module_one.ipynb` | Testo ufficiale dell'assignment |
 
-Le versioni precedenti (vecchia pipeline SIFT, baseline ZNCC, script di
-benchmark) restano nella storia git o sono state rimosse.
+## Collegamento alle slide del corso e limiti
 
-## Collegamento alle slide e limiti
-
-Hough e shape-based matching si collegano a `IPCV_P1L5_InstDet.pdf`
-(pp. PDF 9–12, 21); Sobel/Canny a P1L3; filtri gaussiano/mediano a P1L2.
-Non-Local Means, fit sub-pixel, normalizzazione cromatica e vincoli sui diametri
-sono estensioni classiche, non presentate come metodi esplicitamente verificati
-nelle slide P1.
-
-Una sola reference non copre tutte le facce nazionali e le condizioni di usura.
-Il colore risente di sfondi non neutri; il diametro può essere ambiguo e dipende
-dall'approssimazione di scala comune; sovrapposizioni e sfondo circolare possono
-ancora ingannare il detector. Questi limiti restano anche quando i test del
-codice passano.
+- **Metodi coperti nelle slide P1**: proiezione prospettica e rapporti di lunghezza planari `l = L·f/z` (`IPCV_P1L1_image.pdf`), filtri gaussiano, mediano e **Non-Local Means** (`IPCV_P1L2_spatialfiltering.pdf`), Sobel/gradienti/Canny (`IPCV_P1L3_edgedet.pdf`), trasformata di Hough e shape-based matching con direzioni ai control point (`IPCV_P1L5_InstDet.pdf`).
+- **Tecniche classiche aggiuntive**: normalizzazione cromatica (von Kries), spazio colore CIELAB, morfologia matematica, raffinamento sub-pixel del cerchio e ottimizzazione globale della scala di scena.
+- **Limiti noti**: una sola reference per classe copre il solo rovescio comune e non i dritti nazionali; sfondi fortemente colorati (es. `image_79`) possono alterare il bilanciamento di von Kries per i singoli metalli; monete parzialmente occluse o inclinazioni prospettiche restano difficili su scene con poche monete.

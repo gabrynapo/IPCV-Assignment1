@@ -213,7 +213,7 @@ def normalised_crop(image, circle):
 
 # --- cell: colour ---
 def colour_measurements(image, circles):
-    """Relative core/ring warmth, Lab hue and distance from the free background.
+    """Core/ring Lab chroma jump, unclipped warmth step and Lab hue.
 
     The background is the median colour of the pixels farther than 1.2 r from
     every coin; it is used as the neutral reference to white-balance the image.
@@ -237,20 +237,20 @@ def colour_measurements(image, circles):
         free[:, :10] = free[:, -10:] = True
     background = np.maximum(np.median(image[free], axis=0), 1.)
     # Von Kries white balance: scale each channel so the background is grey.
-    balanced = np.clip(image.astype(np.float32) * (background.mean() / background),
-                       0, 255).astype(np.uint8)
+    balanced_float = image.astype(np.float32) * (background.mean() / background)
+    balanced = np.clip(balanced_float, 0, 255).astype(np.uint8)
     lab = cv2.cvtColor(balanced, cv2.COLOR_BGR2LAB).astype(np.float32)
+    # Unbalanced Lab for the bimetallic seam check: core and ring share the same
+    # illuminant, so comparing them locally avoids distortion from coloured backgrounds.
+    raw_lab = cv2.cvtColor(image, cv2.COLOR_BGR2LAB).astype(np.float32)
+    angles = np.linspace(0, 2 * np.pi, 72, endpoint=False).astype(np.float32)
+    cos_a, sin_a = np.cos(angles), np.sin(angles)
+    seam_inner = np.array([.45, .52, .58, .63], dtype=np.float32)
+    seam_outer = np.array([.76, .80, .84, .88], dtype=np.float32)
 
     def warmth(bgr):
         """(R - B) / (R + B): positive for yellow/red metal, ~0 for grey."""
         return float((bgr[2] - bgr[0]) / max(bgr[2] + bgr[0], 1e-6))
-
-    def surface_distance(bgr):
-        """Distance from the background colour: chromaticity plus log-brightness."""
-        chroma = bgr / max(bgr.sum(), 1e-6)
-        background_chroma = background / background.sum()
-        brightness = .5 * np.log(max(bgr.sum(), 1e-6) / background.sum())
-        return float(np.sqrt(brightness ** 2 + np.sum((chroma - background_chroma) ** 2)))
 
     out = []
     for x, y, r in circles:
@@ -259,17 +259,25 @@ def colour_measurements(image, circles):
         rim = (distance > (.72 * r) ** 2) & (distance < (.90 * r) ** 2)
         disk = distance < (.90 * r) ** 2
         if not core.any() or not rim.any():
-            out.append({'step': 0., 'hue': 0., 'surface': 0.})
+            out.append({'seam_chroma': 0., 'step': 0., 'hue': 0.})
             continue
+        # Sector-wise Lab (a, b) chroma jump across the 0.70-0.73 r core/ring
+        # boundary: median over 72 angles resists directional glare and shadows.
+        r_in, r_out = seam_inner * r, seam_outer * r
+        inner_lab = cv2.remap(raw_lab, x + np.outer(r_in, cos_a), y + np.outer(r_in, sin_a),
+                              cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT_101)
+        outer_lab = cv2.remap(raw_lab, x + np.outer(r_out, cos_a), y + np.outer(r_out, sin_a),
+                              cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT_101)
+        seam_chroma = float(np.median(np.linalg.norm(
+            np.median(inner_lab, axis=0)[:, 1:] - np.median(outer_lab, axis=0)[:, 1:], axis=1)))
         a, b = np.mean(lab[disk], axis=0)[1:] - 128
         out.append({
-            # Bimetallic coins: core and ring differ in warmth (sign = 1 or 2 euro).
-            'step': warmth(balanced[core].mean(axis=0)) - warmth(balanced[rim].mean(axis=0)),
+            # Bimetallic coins: sector-wise Lab chroma jump across the seam, plus
+            # unclipped core-minus-ring warmth whose sign separates 2 euro from 1 euro.
+            'seam_chroma': seam_chroma,
+            'step': warmth(balanced_float[core].mean(axis=0)) - warmth(balanced_float[rim].mean(axis=0)),
             # Hue angle in the (a, b) plane: copper is redder, Nordic gold yellower.
             'hue': float(np.arctan2(b, a)),
-            # How much the coin differs from the background (coin/non-coin check).
-            'surface': max(surface_distance(image[core].mean(axis=0)),
-                           surface_distance(image[rim].mean(axis=0))),
         })
     return out
 
@@ -440,9 +448,9 @@ class CoinClassifier:
         # Kept for plotting the calibration distributions.
         self.calibration_samples = [(name, feature) for name, feature, _ in samples]
 
-        # Bimetallic vs single-alloy coins: |core warmth - ring warmth|.
+        # Bimetallic vs single-alloy coins: sector-wise Lab chroma jump across the seam.
         self.bimetal_threshold = separation_threshold(
-            [abs(feature['step']) for _, feature, _ in samples],
+            [feature['seam_chroma'] for _, feature, _ in samples],
             [name in DENOMINATIONS[6:] for name, _, _ in samples])
         # Copper vs gold: Lab hue angle of the single-alloy variants.
         mono = [(name, feature) for name, feature, _ in samples if name in COPPER + GOLD]
@@ -466,12 +474,6 @@ class CoinClassifier:
             correct += max(scores, key=scores.get) == name
         self.shape_margin = float(np.quantile(margins, .95))
 
-        # Coin/non-coin check: a crop is rejected only if its contrast with the
-        # background is four times smaller than the weakest 5% of the
-        # reference variants, so real coins are practically never rejected.
-        strengths = [feature['surface'] for _, feature, _ in samples]
-        self.surface_threshold = float(np.quantile(strengths, .05) * .25)
-
         self.calibration = {
             'source': '8 references and 32 synthetic variants; no target labels',
             'reference_sha256': hashes,
@@ -479,11 +481,23 @@ class CoinClassifier:
             'gold_hue_threshold_rad': self.gold_threshold,
             'hue_half_gap_rad': self.hue_half_gap,
             'shape_margin': self.shape_margin,
-            'surface_threshold': self.surface_threshold,
             'reference_design_accuracy': correct / len(samples),
             'calibration_samples': len(samples),
             'swap_target_rb': bool(swap_rb),
         }
+
+    def colour_evidence(self, hue):
+        """Signed copper(-)/gold(+) colour evidence in calibrated hue half-gaps.
+
+        Uses sin(delta) * max(0, cos(delta)) / (sin(gap) * cos(gap)) where
+        delta = hue - gold_threshold. This avoids the +-pi wrap-around of
+        arctan2, equals +-1 at the two reference family means, and smoothly
+        vanishes in the cool opposite half-plane (cos(delta) <= 0) so
+        desaturated or cast-shifted coins defer to the engraving cue.
+        """
+        delta = hue - self.gold_threshold
+        unit = float(np.sin(self.hue_half_gap) * np.cos(self.hue_half_gap))
+        return float(np.sin(delta) * max(0.0, np.cos(delta)) / max(unit, 1e-6))
 
     def family_evidence(self, feature, scores):
         """Signed copper(-)/gold(+) evidence from colour and the shared family reverse.
@@ -493,13 +507,13 @@ class CoinClassifier:
         colour. Each cue is expressed in units calibrated on the references:
         half the gap between the family hue means, and the shape margin.
         """
-        colour = (feature['hue'] - self.gold_threshold) / self.hue_half_gap
+        colour = self.colour_evidence(feature['hue'])
         design = (max(scores[d] for d in GOLD) - max(scores[d] for d in COPPER)) / self.shape_margin
         return float(colour + design)
 
     def _pool(self, feature, scores):
         """Candidate denominations: a bimetallic coin, or a copper/gold family."""
-        if abs(feature['step']) >= self.bimetal_threshold:
+        if feature.get('seam_chroma', abs(feature['step'])) >= self.bimetal_threshold:
             # 2 euro has a gold-coloured core and a silver ring (core warmer,
             # step > 0); 1 euro is the opposite.
             return ('2euro',) if feature['step'] > 0 else ('1euro',)
@@ -536,11 +550,10 @@ class CoinClassifier:
         colours = colour_measurements(denoised, refined)
         features = []
         for circle, colour in zip(refined, colours):
-            accepted = colour['surface'] >= self.surface_threshold
-            record = {'circle': list(circle), **colour, 'accepted': accepted}
+            # All candidates returned by detect_coins have already passed the
+            # _edge_strength rim check; no secondary surface filter is applied.
+            record = {'circle': list(circle), **colour}
             self.last_diagnostics.append(record)
-            if not accepted:
-                continue
             gray = cv2.cvtColor(normalised_crop(corrected, circle), cv2.COLOR_BGR2GRAY)
             scores = shape_similarity(gray, self.models)
             pool = self._pool(colour, scores)

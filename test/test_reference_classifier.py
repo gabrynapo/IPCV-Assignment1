@@ -20,7 +20,7 @@ from multicue_classifier import (CoinClassifier, DENOMINATIONS, DIAMETERS_MM, gr
 
 def notebook_function(name):
     """Load a function defined in an evaluation cell of the delivered notebook."""
-    notebook = json.loads(Path('coin_assignment_final.ipynb').read_text(encoding='utf-8'))
+    notebook = json.loads(Path('assignment_module_one.ipynb').read_text(encoding='utf-8'))
     source = next(''.join(cell['source']) for cell in notebook['cells']
                   if cell['cell_type'] == 'code' and f'def {name}(' in ''.join(cell['source']))
     namespace = {'Counter': Counter, 'json': json, 'DIAMETERS_MM': DIAMETERS_MM,
@@ -126,7 +126,7 @@ class ReferenceMatchingTests(unittest.TestCase):
         self.assertCountEqual(pairs, [('1cent', '1cent'), ('5cent', '2cent'), ('2euro', 'missed')])
 
     def test_notebook_is_self_contained_and_matches_module(self):
-        notebook = json.loads(Path('coin_assignment_final.ipynb').read_text(encoding='utf-8'))
+        notebook = json.loads(Path('assignment_module_one.ipynb').read_text(encoding='utf-8'))
         namespace = {}
         # Execute definitions only; no inference, annotations or output writes.
         for cell in notebook['cells']:
